@@ -1,19 +1,15 @@
 /**
-type ReadFile = (x : string) => Promise<string>;
-const readFileText: ReadFile= async (x) => {
-}
-enum TextTypes {
-  SMALL = "./../inputs/small_input.txt",
-  LARGE = "./../inputs/big_input.txt"
-}
-
-**/
-
-type SizeOfTextFile = "small" | "large"
+ * Author: @Override
+*  Since: 20261201 : @16:30
+ **/
+type SizeOfTextFile = "sm" | "mid" | "lg"
 
 const path = (size: SizeOfTextFile): string => {
-  return size === "small" ? "./../inputs/small_input.txt"
-    : "./../inputs/big_input.txt" 
+  switch (size) {
+    case "sm": return "../inputs/small_input.txt"
+    case "mid": return "../inputs/medium_input.txt"
+    case "lg": return "../inputs/big_input.txt"
+  }
 }
 
 const getText = async (s : SizeOfTextFile): Promise<string[]> => {
@@ -27,8 +23,9 @@ const countFreq = (xs: number[]): Map<number, number> => {
 
   for (const n of xs) {
     if (n === 0) break;
-
+    console.log(`${n}`)
     map.set(n, (map.get(n) ?? 0) + 1);
+    console.log(map)
   }
 
   return map;
@@ -36,31 +33,27 @@ const countFreq = (xs: number[]): Map<number, number> => {
 
 const getKeyByValue = (map: Map<number, number>, value: number) => {
   for (const [k, v] of map.entries()) {
-    if (v === value) return k;
+    if (v === value) {
+      console.log(`We have the key: ${k}\n`);
+      return k
+    } 
   }
 
   return undefined
 }
 
-const arrayNum = ( await getText("small") ).map(Number);
-
-const myMap = countFreq(arrayNum);
-console.log(myMap);
-
-// this might not work :/
-const ex = [...new Set<Number>(myMap.values())];
-
-console.log(ex.sort((a, b) => b - a));
-
+const arrayNum: number[] = (await getText("mid")).map(Number);
+const myMap: Map<number, number> = countFreq(arrayNum);
+const ex: number[] = [...new Set<Number>(myMap.values())];
 const [first, second, third] = ex.sort((a: any, b: any) => b - a);
 const finalValues: number[] = [getKeyByValue(myMap, first), getKeyByValue(myMap, second), getKeyByValue(myMap, third)];
+
+//console.log(myMap);
+//console.log(myMap.get(ex));
+console.log(ex.sort((a, b) => b - a));
 console.log(`first: ${first}\nsecond: ${second}\nthird: ${third}`);
-console.log(finalValues);
-
-// mhhhh...
-
-
-
+console.log(finalValues)
+console.log(finalValues.reduce((acc, v) => acc * v), 0);
 
 /**
 * IDEAS:
