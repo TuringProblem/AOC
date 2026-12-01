@@ -42,7 +42,8 @@ const getKeyByValue = (map: Map<number, number>, value: number) => {
   return undefined
 }
 
-const arrayNum: number[] = (await getText("mid")).map(Number);
+
+const arrayNum: number[] = (await getText("lg")).map(Number);
 const myMap: Map<number, number> = countFreq(arrayNum);
 const ex: number[] = [...new Set<Number>(myMap.values())];
 const [first, second, third] = ex.sort((a: any, b: any) => b - a);
@@ -54,37 +55,3 @@ console.log(ex.sort((a, b) => b - a));
 console.log(`first: ${first}\nsecond: ${second}\nthird: ${third}`);
 console.log(finalValues)
 console.log(finalValues.reduce((acc, v) => acc * v), 0);
-
-/**
-* IDEAS:
-* got the full map now - need to reduce to top 3 
-* (DON'T CARE ABOUT DUPLICATES) - i.e., a SET
-*
-*
-* something = [Set<number>()];
-**/
-
-
-
-
-
-/**
-export function handler(req: Request): Response {
-  const url = new URL(req.url);
-
-  if (url.pathname === "/api") {
-    return Response.json({
-      message: "hello",
-      time: new Date().toISOString(),
-    });
-  }
-
-  return new Response(`<h1>${text}</h1>`, {
-    headers: { "content-type": "text/html" },
-  });
-}
-
-if (import.meta.main) {
-  Deno.serve(handler);
-}
-*/
