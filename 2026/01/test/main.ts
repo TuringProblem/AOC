@@ -19,14 +19,10 @@ const getText = async (s : SizeOfTextFile): Promise<string[]> => {
   return text.split("\n");
 }
 
-const countFreq = (xs: number[]): Map<number, number> => {
-  xs.reduce((m : Map<number, number>, num : number) => m.set(num, (m.get(num) ?? 0) + 1), new Map<number, number>()); 
-} 
-
-
 const arrayNum: number[] = (await getText("lg")).filter(l => l.trim() !== "").map(Number);
-const myMap: Map<number, number> = countFreq(arrayNum);
+const myMap: Map<number, number> = arrayNum.reduce((m : Map<number, number>, num : number) => m.set(num, (m.get(num) ?? 0) + 1), new Map<number, number>()); 
 const top3 = [...myMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id);
+
 console.log(top3)
 console.log(top3.reduce((acc, v) => acc * v), 0);
 
