@@ -31,30 +31,42 @@ const getText = async (s : SizeOfTextFile): Promise<string[]> => {
   return text.split("\n");
 }
 
-const main = (programInput : string, userInput : string): number=> {
-/**
-* let's think about the possible cases:
-*
-* (1): they are the same values, but programInput[0] => we are in the same spot
-*
-**/
-
-  const [first, ...rest] = userInput;
-  const [programFirst, ...programRest] = programInput;
-  console.log(programInput);
-  console.log(`programFirst: ${programFirst}\nfirst: ${first}`);
-
-  rest.map(x => {
-    if (x === programFirst) console.log("HERE");
-  });
-
+const getPosition = (up: string, input: string): number => {
+  for (let i = 0; i < up.length; ++i) {
+    if (input === up[i] && up[0] !== input) {
+      console.log(`We are here and here is the index: ${i}\nThis is the value: ${up[i]}`);
+      return i + 1;
+    }
+  }
   return 0;
 }
-const value = "../../../inputs/lg_input.txt"
 
-const programInput: Promise<string[]> = (await getText(Deno.args[0])).join("");
+let counter = 0;
+// p = program input, i = user input ('roygbv')
+const subRoutine = (p : string, i : string) : number => {
+  const [x, ...xs] = i;
+  const position = getPosition(p, x);
+  const newP = p.slice(position);
+  const newI = [...xs].join("");
+  if (x === undefined || newI === undefined) return counter;
+  counter += position;
+  
+
+  console.log(x, xs);
+  console.log(`${xs}\n${[...xs].join("")}`);
+  console.log(`updated: ${newP}\n`);
+  return subRoutine(newP, newI);
+}
+
+const main = (programInput : string, userInput : string): number => {
+  return subRoutine(programInput, userInput);
+}
+
+const programInput: string = (await getText(Deno.args[0])).join("");
 
 console.log(programInput)
 // let's get this going
-console.log(main(programInput, "roygbv"));
+const inputs = ["roygbv", "vbgyor", "vvvvvv"]
+inputs.map(x => console.log(main(programInput, x)));
+
 
