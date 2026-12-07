@@ -42,26 +42,12 @@ const getPosition = (up: string, input: string): number => {
 }
 
 // p = program input, i = user input ('roygbv'), pT = prevTotal, t = total
-const subRoutine = (pI : string, i : string, pT: number, t: number) : number => {
+const subRoutine = (pI : string, i : string, t: number) : number => {
   const [x, ...xs] = i;
-  const position: number = getPosition(pI, x);
-  const newP: string[] = pI.slice(position);
-  const newI: string = [...xs].join("");
-  pT = position;
-  const nT: number = pT + t
-
-  console.log(nT);
-
-  console.log(x, xs);
-  console.log(`${xs}\n${[...xs].join("")}`);
-  console.log(`updated: ${newP}\n`);
-
-
- // we only care about either the xs.length === 0 (i.e., [] empty list) or x === undefined (that means we've ran x)
-  if (x === undefined || newI === undefined) {console.log("FINISHED"); return nT;}
-  
-
-  return subRoutine(newP, newI, pT, nT);
+  if (x === undefined) return t;
+  const position: number = getPosition(pI + pI, x);
+  const newP: string[] = (pI + pI).slice(position, position + 6);
+  return subRoutine(newP, xs.join(""), t + position)
 }
 
 
@@ -74,7 +60,7 @@ const programInput: string = (await getText(Deno.args[0])).join("");
 
 console.log(programInput)
 // let's get this going
-const inputs = ["roygbv", "vbgyor", "vvvvvv", "obbvb"]
-inputs.map(x => console.log(main(programInput, x)));
+const inputs = ["roygbv", /**"vbgyor", "vvvvvv", "obbvb"**/]
+console.log(subRoutine("roygbv", programInput, 0))
 
 
